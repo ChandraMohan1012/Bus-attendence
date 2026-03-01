@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Export Test</title>
+</head>
+<body>
+    <h1>Export Test Page</h1>
+    <button id="test-csv" onclick="testCSVExport()">Test CSV Export</button>
+    <button id="test-pdf" onclick="testPDFExport()">Test PDF Export</button>
+    <div id="log" style="margin-top: 20px; padding: 10px; background: #f0f0f0; font-family: monospace; white-space: pre;"></div>
+
+    <script>
+        const API_BASE = 'http://localhost:5000/api';
+        const log = document.getElementById('log');
+        
+        function addLog(message) {
+            console.log(message);
+            log.textContent += message + '\n';
+        }
+
+        async function testCSVExport() {
+            try {
+                log.textContent = '';
+                addLog('=== CSV Export Test ===');
+                
+                // Get token
+                const token = localStorage.getItem('authToken');
+                addLog(`Token from localStorage: ${token ? 'Found' : 'Not found'}`);
+                
+                if (!token) {
+                    // Try to login
+                    addLog('Attempting admin login...');
+                    const loginResponse = await fetch(API_BASE + '/auth/login/admin', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ username: 'admin', password: 'admin123' })
+                    });
+                    const loginData = await loginResponse.json();
+                    addLog(`Login status: ${loginResponse.status}`);
+                    
+                    if (loginData.token) {
+                        localStorage.setItem('authToken', loginData.token);
+                        addLog('Token saved to localStorage');
+                    } else {
+                        addLog('ERROR: No token received');
+                        return;
+                    }
+                }
+                
+                // Get fresh token
+                const authToken = localStorage.getItem('authToken');
+                
+                // Calculate dates
+                const endDate = new Date().toISOString().split('T')[0];
+                const startDate = new Date(Date.now() - 30*24*60*60*1000).toISOString().split('T')[0];
+                addLog(`Date range: ${startDate} to ${endDate}`);
+                
+                // Make export request
+                const url = `${API_BASE}/attendance/export/csv?start_date=${startDate}&end_date=${endDate}`;
+                addLog(`Requesting: ${url}`);
+                
+                const response = await fetch(url, {
+                    method: 'GET',
+                    headers: {
+                        'Authorization': `Bearer ${authToken}`
+                    }
+                });
+                
+                addLog(`Response status: ${response.status}`);
+                addLog(`Response ok: ${response.ok}`);
+                addLog(`Content-Type: ${response.headers.get('Content-Type')}`);
+                addLog(`Content-Disposition: ${response.headers.get('Content-Disposition')}`);
+                
+                if (!response.ok) {
+                    const errorText = await response.text();
+                    addLog(`ERROR Response: ${errorText}`);
+                    return;
+                }
+                
+                // Get filename
+                const contentDisposition = response.headers.get('Content-Disposition');
+                let filename = `attendance_report_${startDate}_${endDate}.csv`;
+                if (contentDisposition) {
+                    const matches = /filename=([^;]+)/.exec(contentDisposition);
+                    if (matches && matches[1]) {
+                        filename = matches[1].replace(/['"]/g, '');
+                    }
+                }
+                addLog(`Filename: ${filename}`);
+                
+                // Download file
+                const blob = await response.blob();
+                addLog(`Blob size: ${blob.size} bytes`);
+                addLog(`Blob type: ${blob.type}`);
+                
+                const url2 = window.URL.createObjectURL(blob);
+                addLog(`Object URL created: ${url2.substring(0, 50)}...`);
+                
+                const a = document.createElement('a');
+                a.href = url2;
+                a.download = filename;
+                document.body.appendChild(a);
+                addLog('Download link created and added to body');
+                
+                a.click();
+                addLog('Download link clicked!');
+                
+                document.body.removeChild(a);
+                window.URL.revokeObjectURL(url2);
+                addLog('✓ Download triggered successfully!');
+                
+            } catch (error) {
+                addLog(`❌ ERROR: ${error.message}`);
+                addLog(`Stack: ${error.stack}`);
+            }
+        }
+
+        async function testPDFExport() {
+            log.textContent = 'PDF export test - similar to CSV, change format to pdf';
+        }
+    </script>
+</body>
+</html>
