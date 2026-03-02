@@ -1,13 +1,24 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Export Test</title>
+    <style>
+        #log {
+            margin-top: 20px;
+            padding: 10px;
+            background: #f0f0f0;
+            font-family: monospace;
+            white-space: pre;
+        }
+    </style>
 </head>
 <body>
     <h1>Export Test Page</h1>
     <button id="test-csv" onclick="testCSVExport()">Test CSV Export</button>
     <button id="test-pdf" onclick="testPDFExport()">Test PDF Export</button>
-    <div id="log" style="margin-top: 20px; padding: 10px; background: #f0f0f0; font-family: monospace; white-space: pre;"></div>
+    <div id="log"></div>
 
     <script>
         const API_BASE = 'http://localhost:5000/api';

@@ -820,6 +820,115 @@
             font-size: 14px;
             color: #666;
         }
+        
+        /* Utility Classes */
+        .text-center { text-align: center; }
+        .justify-center { justify-content: center; }
+        .margin-0 { margin: 0; }
+        .margin-top-0 { margin-top: 0; }
+        .margin-top-10 { margin-top: 10px; }
+        .margin-top-20 { margin-top: 20px; }
+        .margin-top-30 { margin-top: 30px; }
+        .margin-bottom-10 { margin-bottom: 10px; }
+        .margin-bottom-15 { margin-bottom: 15px; }
+        .margin-bottom-20 { margin-bottom: 20px; }
+        .margin-bottom-25 { margin-bottom: 25px; }
+        .margin-bottom-30 { margin-bottom: 30px; }
+        .margin-20-0-15 { margin: 20px 0 15px; }
+        .margin-10-0 { margin: 10px 0; }
+        .padding-15 { padding: 15px; }
+        .width-100 { width: 100%; }
+        .color-primary { color: #1a73e8; }
+        .color-gray { color: #666; }
+        .color-success { color: #34a853; }
+        .color-danger { color: #ea4335; }
+        .color-warning { color: #856404; }
+        .bg-success { background-color: #34a853; }
+        .bg-danger { background-color: #ea4335; }
+        .bg-warning { background-color: #ff9800; }
+        .bg-white { background: white; color: white; }
+        .display-flex { display: flex; }
+        .flex-wrap { flex-wrap: wrap; }
+        .gap-10 { gap: 10px; }
+        .gap-20 { gap: 20px; }
+        .font-size-13 { font-size: 13px; }
+        .font-size-24 { font-size: 24px; }
+        .border-radius-8 { border-radius: 8px; }
+        .border-left-warning { border-left: 4px solid #ffc107; }
+        .bg-light-warning { background: #fff3cd; }
+        .grid-auto-fit {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        }
+        .grid-auto-fit-gap-15 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+        .icon-primary { font-size: 24px; color: #1a73e8; }
+        .icon-purple { font-size: 24px; color: #9c27b0; }
+        .icon-success { font-size: 24px; color: #34a853; }
+        .icon-danger { font-size: 24px; color: #ea4335; }
+        .icon-warning { font-size: 24px; color: #fbbc05; }
+        .display-none { display: none; }
+        .display-inline-flex { display: inline-flex; }
+        .align-items-center { align-items: center; }
+        .gap-5 { gap: 5px; }
+        .margin-top-5 { margin-top: 5px; }
+        .margin-10-0 { margin: 10px 0; }
+        .margin-15-0 { margin: 15px 0; }
+        .margin-5-0 { margin: 5px 0; }
+        .margin-top-15 { margin-top: 15px; }
+        .font-size-14 { font-size: 14px; }
+        .font-size-11 { font-size: 11px; }
+        .font-size-12 { font-size: 12px; }
+        .padding-10 { padding: 10px; }
+        .padding-12 { padding: 12px; }
+        .padding-15 { padding: 15px; }
+        .padding-20 { padding: 20px; }
+        .padding-60-20 { padding: 60px 20px; }
+        .padding-40-20 { padding: 40px 20px; }
+        .padding-bottom-15 { padding-bottom: 15px; }
+        .padding-8 { padding: 8px; }
+        .bg-light { background-color: #f8f9fa; }
+        .bg-light-green { background: #e8f5e9; }
+        .bg-light-red { background: #ffebee; }
+        .bg-light-blue { background: #e3f2fd; }
+        .bg-light-orange { background: #fff3e0; }
+        .bg-gray-light { background: #f5f5f5; }
+        .border-radius-5 { border-radius: 5px; }
+        .border-radius-8 { border-radius: 8px; }
+        .border-bottom-success { border-bottom: 2px solid #34a853; }
+        .border-collapse { border-collapse: collapse; }
+        .border-1-ddd { border: 1px solid #ddd; }
+        .text-left { text-align: left; }
+        .font-size-28 { font-size: 28px; }
+        .font-weight-bold { font-weight: bold; }
+        .color-dark-green { color: #2e7d32; }
+        .color-dark-red { color: #c62828; }
+        .color-dark-blue { color: #1565c0; }
+        .color-dark-orange { color: #e65100; }
+        .overflow-x-auto { overflow-x: auto; }
+        .width-100-percent { width: 100%; }
+        .table-full-width {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+        .th-td-style {
+            padding: 10px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+        .td-cell-style {
+            padding: 8px;
+            border: 1px solid #ddd;
+        }
+        .font-size-36 { font-size: 36px; }
+        .font-size-48 { font-size: 48px; }
+        .color-light-gray { color: #ddd; }
+        .color-medium-gray { color: #999; }
     </style>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <!-- Include jsPDF library for PDF generation -->
@@ -829,13 +938,13 @@
 <body>
     <!-- Login Section -->
     <div id="login-section" class="login-container">
-        <div style="text-align: center; margin-bottom: 30px;">
-            <div class="logo" style="justify-content: center; margin-bottom: 10px;">
+        <div class="text-center margin-bottom-30">
+            <div class="logo justify-center margin-bottom-10">
                 <i class="fas fa-bus"></i>
                 Smart Bus Attendance
             </div>
-            <h2 style="color: #1a73e8; margin: 0;">Welcome</h2>
-            <p style="color: #666; margin-top: 10px;">Choose your login type</p>
+            <h2 class="color-primary margin-0">Welcome</h2>
+            <p class="color-gray margin-top-10">Choose your login type</p>
         </div>
         
         <div class="login-choice">
@@ -849,7 +958,7 @@
         
         <!-- Student Login Form -->
         <div id="student-login-form" class="login-form active">
-            <h3 style="text-align: center; margin-bottom: 25px; color: #1a73e8;">
+            <h3 class="text-center margin-bottom-25 color-primary">
                 <i class="fas fa-user-graduate"></i> Student Login
             </h3>
             
@@ -863,7 +972,7 @@
                 <input type="password" id="student-password" placeholder="Enter your password">
             </div>
             
-            <button id="login-student-btn" class="btn btn-primary" style="width: 100%; margin-top: 10px;">
+            <button id="login-student-btn" class="btn btn-primary width-100 margin-top-10">
                 <i class="fas fa-sign-in-alt"></i> Login as Student
             </button>
             
@@ -875,7 +984,7 @@
         
         <!-- Admin Login Form -->
         <div id="admin-login-form" class="login-form">
-            <h3 style="text-align: center; margin-bottom: 25px; color: #1a73e8;">
+            <h3 class="text-center margin-bottom-25 color-primary">
                 <i class="fas fa-user-shield"></i> Admin Login
             </h3>
             
@@ -889,7 +998,7 @@
                 <input type="password" id="admin-password" placeholder="Enter admin password">
             </div>
             
-            <button id="login-admin-btn" class="btn btn-primary" style="width: 100%; margin-top: 10px;">
+            <button id="login-admin-btn" class="btn btn-primary width-100 margin-top-10">
                 <i class="fas fa-sign-in-alt"></i> Login as Admin
             </button>
             
@@ -928,15 +1037,15 @@
                     
                     <div class="student-attendance-status">
                         <h3><i class="fas fa-calendar-check"></i> Today's Attendance Status</h3>
-                        <p style="margin-top: 10px;">
+                        <p class="margin-top-10">
                             Status: 
                             <span id="student-attendance-status" class="attendance-status-indicator status-absent">Not Marked</span>
                         </p>
-                        <p id="attendance-time" style="margin-top: 5px; color: #666; font-size: 14px;"></p>
+                        <p id="attendance-time" class="margin-top-5 color-gray font-size-14"></p>
                     </div>
                     
                     <h2><i class="fas fa-camera"></i> Face Attendance Scanner</h2>
-                    <p style="margin-bottom: 20px; color: #666;">Position your face in the camera and click "Scan Face for Attendance"</p>
+                    <p class="margin-bottom-20 color-gray">Position your face in the camera and click "Scan Face for Attendance"</p>
                     
                     <div class="camera-container">
                         <video id="student-video" width="640" height="480" autoplay></video>
@@ -1000,27 +1109,27 @@
                 
                 <div class="stats-container">
                     <div class="stat-card">
-                        <i class="fas fa-users" style="font-size: 24px; color: #1a73e8;"></i>
+                        <i class="fas fa-users icon-primary"></i>
                         <div class="stat-value" id="total-students">0</div>
                         <div class="stat-label">Total Students</div>
                     </div>
                     <div class="stat-card">
-                        <i class="fas fa-user-check" style="font-size: 24px; color: #9c27b0;"></i>
+                        <i class="fas fa-user-check icon-purple"></i>
                         <div class="stat-value" id="face-captured">0</div>
                         <div class="stat-label">Face Registered</div>
                     </div>
                     <div class="stat-card">
-                        <i class="fas fa-calendar-check" style="font-size: 24px; color: #34a853;"></i>
+                        <i class="fas fa-calendar-check icon-success"></i>
                         <div class="stat-value" id="present-today">0</div>
                         <div class="stat-label">Present Today</div>
                     </div>
                     <div class="stat-card">
-                        <i class="fas fa-calendar-times" style="font-size: 24px; color: #ea4335;"></i>
+                        <i class="fas fa-calendar-times icon-danger"></i>
                         <div class="stat-value" id="absent-today">0</div>
                         <div class="stat-label">Absent Today</div>
                     </div>
                     <div class="stat-card">
-                        <i class="fas fa-sms" style="font-size: 24px; color: #fbbc05;"></i>
+                        <i class="fas fa-sms icon-warning"></i>
                         <div class="stat-value" id="sms-sent">0</div>
                         <div class="stat-label">SMS Sent</div>
                     </div>
@@ -1035,7 +1144,7 @@
                 <!-- Student Management Tab -->
                 <div id="student-management" class="tab-content active">
                     <h2><i class="fas fa-users"></i> Student Management</h2>
-                    <p style="margin-bottom: 20px; color: #666;">Register new students, edit existing records, and manage face data</p>
+                    <p class="margin-bottom-20 color-gray">Register new students, edit existing records, and manage face data</p>
                     
                     <div class="admin-actions">
                         <button id="add-student-btn" class="btn btn-primary">
@@ -1100,8 +1209,8 @@
                             <input type="password" id="student-password-reg" placeholder="Set student login password">
                         </div>
                         
-                        <h4 style="margin: 20px 0 15px; color: #1a73e8;"><i class="fas fa-camera"></i> Face Registration</h4>
-                        <p style="margin-bottom: 15px; color: #666;" id="face-capture-instruction">Capture student's face for recognition system</p>
+                        <h4 class="margin-20-0-15 color-primary"><i class="fas fa-camera"></i> Face Registration</h4>
+                        <p class="margin-bottom-15 color-gray" id="face-capture-instruction">Capture student's face for recognition system</p>
                         
                         <div class="camera-container">
                             <video id="admin-video" width="640" height="480" autoplay></video>
@@ -1157,10 +1266,10 @@
                             <button id="filter-all-btn" class="btn btn-secondary">
                                 <i class="fas fa-list"></i> All Students
                             </button>
-                            <button id="filter-no-face-btn" class="btn" style="background-color: #ea4335; color: white;">
+                            <button id="filter-no-face-btn" class="btn bg-danger bg-white">
                                 <i class="fas fa-exclamation-triangle"></i> Missing Face Data
                             </button>
-                            <button id="filter-with-face-btn" class="btn" style="background-color: #34a853; color: white;">
+                            <button id="filter-with-face-btn" class="btn bg-success bg-white">
                                 <i class="fas fa-check-circle"></i> With Face Data
                             </button>
                         </div>
@@ -1174,11 +1283,11 @@
                 <!-- Attendance Tracking Tab -->
                 <div id="attendance-tracking" class="tab-content">
                     <h2><i class="fas fa-calendar-check"></i> Attendance Tracking</h2>
-                    <p style="margin-bottom: 20px; color: #666;">View and manage today's attendance, mark students manually</p>
+                    <p class="margin-bottom-20 color-gray">View and manage today's attendance, mark students manually</p>
                     
                     <div class="manual-attendance-section">
                         <h3><i class="fas fa-user-edit"></i> Manual Attendance Management</h3>
-                        <p style="margin-bottom: 15px; color: #666;">Mark students as present/absent manually if needed</p>
+                        <p class="margin-bottom-15 color-gray">Mark students as present/absent manually if needed</p>
                         
                         <div class="form-group">
                             <label for="select-student-attendance"><i class="fas fa-user-graduate"></i> Select Student</label>
@@ -1201,28 +1310,28 @@
                         </div>
                         
                         <!-- Bulk Operations -->
-                        <div style="margin-top: 20px; padding: 15px; background: #fff3cd; border-radius: 8px; border-left: 4px solid #ffc107;">
-                            <h4 style="margin-top: 0; color: #856404;"><i class="fas fa-users-cog"></i> Bulk Operations</h4>
-                            <p style="margin: 10px 0; color: #856404; font-size: 13px;">
+                        <div class="margin-top-20 padding-15 bg-light-warning border-radius-8 border-left-warning">
+                            <h4 class="margin-top-0 color-warning"><i class="fas fa-users-cog"></i> Bulk Operations</h4>
+                            <p class="margin-10-0 color-warning font-size-13">
                                 Mark all students who haven't marked attendance today as absent
                             </p>
-                            <button id="bulk-mark-absent-btn" class="btn" style="background-color: #ff9800; color: white;">
+                            <button id="bulk-mark-absent-btn" class="btn bg-warning bg-white">
                                 <i class="fas fa-user-times"></i> Mark All Unmarked as Absent
                             </button>
                         </div>
                     </div>
                     
                     <h3><i class="fas fa-list"></i> Today's Attendance Records</h3>
-                    <div id="attendance-summary" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 15px;">
+                    <div id="attendance-summary" class="grid-auto-fit gap-10 margin-bottom-15">
                         <!-- Summary cards will be added here -->
                     </div>
                     <div id="todays-attendance-list" class="student-list">
                         <!-- Today's attendance records will be dynamically added here -->
                     </div>
                     
-                    <div style="margin-top: 30px;">
+                    <div class="margin-top-30">
                         <h4><i class="fas fa-file-export"></i> Export & Actions</h4>
-                        <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+                        <div class="display-flex flex-wrap gap-10">
                             <button id="export-csv-btn" class="btn btn-success">
                                 <i class="fas fa-file-csv"></i> Export CSV
                             </button>
@@ -1239,7 +1348,7 @@
                 <!-- SMS Management Tab -->
                 <div id="sms-management" class="tab-content">
                     <h2><i class="fas fa-sms"></i> SMS Management</h2>
-                    <p style="margin-bottom: 20px; color: #666;">Send SMS alerts to parents about attendance</p>
+                    <p class="margin-bottom-20 color-gray">Send SMS alerts to parents about attendance</p>
                     
                     <div class="form-group">
                         <label for="sms-student-select"><i class="fas fa-user-graduate"></i> Select Student</label>
@@ -1273,9 +1382,9 @@
                         <i class="fas fa-paper-plane"></i> Send SMS to Parent
                     </button>
                     
-                    <div id="sms-status" class="status-message" style="margin-top: 20px;"></div>
+                    <div id="sms-status" class="status-message margin-top-20"></div>
                     
-                    <div style="margin-top: 30px;">
+                    <div class="margin-top-30">
                         <h3><i class="fas fa-history"></i> SMS History</h3>
                         <div id="sms-history" class="student-list">
                             <!-- SMS history will be dynamically added here -->
@@ -1299,7 +1408,7 @@
     </div>
     
     <!-- OLD Report Generation Modal (Legacy - Not Currently Used) -->
-    <div id="old-report-modal" class="report-modal" style="display: none;">
+    <div id="old-report-modal" class="report-modal display-none">
         <div class="report-modal-content">
             <h3><i class="fas fa-file-pdf"></i> Generate Attendance Report</h3>
             
@@ -1329,7 +1438,7 @@
                 
                 <div class="form-group hidden" id="custom-date-range">
                     <label><i class="fas fa-calendar-alt"></i> Custom Date Range</label>
-                    <div style="display: flex; gap: 10px; align-items: center;">
+                    <div class="display-flex gap-10 align-items-center">
                         <input type="date" id="start-date">
                         <span>to</span>
                         <input type="date" id="end-date">
@@ -1347,17 +1456,17 @@
                 
                 <div class="form-group">
                     <label><i class="fas fa-filter"></i> Filters</label>
-                    <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-                        <label style="display: flex; align-items: center; gap: 5px;">
+                    <div class="display-flex gap-10 flex-wrap">
+                        <label class="display-inline-flex align-items-center gap-5">
                             <input type="checkbox" id="filter-present" checked> Present
                         </label>
-                        <label style="display: flex; align-items: center; gap: 5px;">
+                        <label class="display-inline-flex align-items-center gap-5">
                             <input type="checkbox" id="filter-absent" checked> Absent
                         </label>
-                        <label style="display: flex; align-items: center; gap: 5px;">
+                        <label class="display-inline-flex align-items-center gap-5">
                             <input type="checkbox" id="filter-by-route"> By Route
                         </label>
-                        <select id="route-filter" style="display: none;">
+                        <select id="route-filter" class="display-none">
                             <option value="all">All Routes</option>
                             <option value="Perundurai">Perundurai</option>
                             <option value="Erode">Erode</option>
@@ -2295,7 +2404,7 @@
             }
             
             if (records.length === 0) {
-                studentAttendanceList.innerHTML = '<p style="text-align: center; color: #666; padding: 20px;">No attendance records found.</p>';
+                studentAttendanceList.innerHTML = '<p class="text-center color-medium-gray padding-20">No attendance records found.</p>';
                 return;
             }
             
@@ -2695,9 +2804,9 @@
             
             // If no students at all
             if (students.length === 0) {
-                studentsList.innerHTML = '<div style="text-align: center; padding: 60px 20px; color: #666;">' +
-                    '<i class="fas fa-users" style="font-size: 48px; color: #ddd; margin-bottom: 20px;"></i>' +
-                    '<h3 style="color: #999; margin-bottom: 10px;">No Students Registered</h3>' +
+                studentsList.innerHTML = '<div class="text-center padding-60-20 color-medium-gray">' +
+                    '<i class="fas fa-users icon-light-gray font-size-48 margin-bottom-20"></i>' +
+                    '<h3 class="color-light-gray margin-bottom-10">No Students Registered</h3>' +
                     '<p>Click "Register New Student" to add your first student.</p>' +
                     '</div>';
                 return;
@@ -2718,9 +2827,9 @@
                 } else if (currentStudentFilter === 'no-face') {
                     message = '<p>All registered students have face data captured! Great job!</p>';
                 }
-                studentsList.innerHTML = '<div style="text-align: center; padding: 40px 20px; color: #666;">' +
-                    '<i class="fas fa-filter" style="font-size: 36px; color: #ddd; margin-bottom: 15px;"></i>' +
-                    '<h4 style="color: #999; margin-bottom: 10px;">No Students Found</h4>' +
+                studentsList.innerHTML = '<div class="text-center padding-40-20 color-medium-gray">' +
+                    '<i class="fas fa-filter icon-light-gray font-size-36 margin-bottom-15"></i>' +
+                    '<h4 class="color-light-gray margin-bottom-10">No Students Found</h4>' +
                     message +
                     '</div>';
                 return;
@@ -2754,7 +2863,7 @@
                     <div class="student-info">ID: ${student.id} | Dept: ${getDepartmentFullName(student.grade)} | Route: ${student.route}</div>
                     <div class="attendance-info">
                         <span>Today: <span class="${statusClass}">${statusText}</span></span>
-                        <span>Face: ${student.faceCaptured ? '<span style="color: #34a853;">Captured</span>' : '<span style="color: #ea4335;">Not Captured</span>'}</span>
+                        <span>Face: ${student.faceCaptured ? '<span class="color-success">Captured</span>' : '<span class="color-danger">Not Captured</span>'}</span>
                     </div>
                     <div class="student-actions">
                         <button class="btn btn-warning student-action-btn edit-student-btn" data-index="${originalIndex}">
@@ -2868,7 +2977,7 @@
             const todaysRecords = attendanceRecords.filter(record => record.date === today);
             
             if (todaysRecords.length === 0) {
-                todaysAttendanceList.innerHTML = '<p style="text-align: center; color: #666; padding: 20px;">No attendance records for today.</p>';
+                todaysAttendanceList.innerHTML = '<p class="text-center color-gray padding-20">No attendance records for today.</p>';
                 return;
             }
             
@@ -3161,7 +3270,7 @@
             smsHistory.innerHTML = '';
             
             if (smsHistoryData.length === 0) {
-                smsHistory.innerHTML = '<p style="text-align: center; color: #666; padding: 20px;">No SMS history.</p>';
+                smsHistory.innerHTML = '<p class="text-center color-gray padding-20">No SMS history.</p>';
                 return;
             }
             
@@ -3171,11 +3280,11 @@
                 card.innerHTML = `
                     <div class="student-name">${sms.studentName}</div>
                     <div class="student-info">To: ${sms.phone} | ${formatDateTime(sms.timestamp)}</div>
-                    <div style="margin: 10px 0; padding: 10px; background-color: #f8f9fa; border-radius: 5px; font-size: 14px;">
+                    <div class="margin-10-0 padding-10 bg-light border-radius-5 font-size-14">
                         ${sms.message}
                     </div>
                     <div class="attendance-info">
-                        <span>Status: <span style="color: #34a853;">${sms.status}</span></span>
+                        <span>Status: <span class="color-success">${sms.status}</span></span>
                         <span>ID: ${sms.id}</span>
                     </div>
                 `;
@@ -3327,7 +3436,7 @@
                 const attendanceRate = totalCount > 0 ? ((presentCount / totalCount) * 100).toFixed(1) : 0;
                 
                 previewHTML += `
-                    <div style="margin: 15px 0; padding: 15px; background-color: #f8f9fa; border-radius: 5px;">
+                    <div class="margin-15-0 padding-15 bg-light border-radius-5">
                         <p><strong>Summary:</strong> ${presentCount} Present, ${absentCount} Absent, ${totalCount} Total Records</p>
                         <p><strong>Attendance Rate:</strong> ${attendanceRate}%</p>
                     </div>
@@ -3336,7 +3445,7 @@
                 // Show table preview for detailed format
                 if (format === 'detailed' && Object.keys(recordsByDate).length <= 3) {
                     for (const date in recordsByDate) {
-                        previewHTML += `<h5 style="margin-top: 20px;">${formatDate(date)}</h5>`;
+                        previewHTML += `<h5 class="margin-top-20">${formatDate(date)}</h5>`;
                         previewHTML += `
                             <table class="report-table">
                                 <thead>
@@ -3733,36 +3842,36 @@
         
         // NEW: Display Report Function
         function displayReport(data, type) {
-            let html = '<div style="padding: 20px;">';
+            let html = '<div class="padding-20">';
             
             // Report Header
-            html += `<div style="margin-bottom: 20px; padding-bottom: 15px; border-bottom: 2px solid #34a853;">`;
-            html += `<h3 style="margin: 0; color: #34a853;">${type.charAt(0).toUpperCase() + type.slice(1)} Attendance Report</h3>`;
+            html += `<div class="margin-bottom-20 padding-bottom-15 border-bottom-success">`;
+            html += `<h3 class="margin-0 color-success">${type.charAt(0).toUpperCase() + type.slice(1)} Attendance Report</h3>`;
             
             if (data.date) {
-                html += `<p style="margin: 5px 0; color: #666;">Date: ${data.date}</p>`;
+                html += `<p class="margin-5-0 color-gray">Date: ${data.date}</p>`;
             } else if (data.start_date && data.end_date) {
-                html += `<p style="margin: 5px 0; color: #666;">Period: ${data.start_date} to ${data.end_date}</p>`;
+                html += `<p class="margin-5-0 color-gray">Period: ${data.start_date} to ${data.end_date}</p>`;
             }
             
             if (data.summary) {
-                html += `<div style="margin-top: 15px; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 15px;">`;
-                html += `<div style="background: #e8f5e9; padding: 15px; border-radius: 8px; text-align: center;">
-                    <div style="font-size: 28px; font-weight: bold; color: #2e7d32;">${data.summary.total_students || 0}</div>
-                    <div style="color: #666; margin-top: 5px;">Total Students</div>
+                html += `<div class="grid-auto-fit-gap-15">`;
+                html += `<div class="bg-light-green padding-15 border-radius-8 text-center">
+                    <div class="font-size-28 font-weight-bold color-dark-green">${data.summary.total_students || 0}</div>
+                    <div class="color-gray margin-top-5">Total Students</div>
                 </div>`;
-                html += `<div style="background: #e8f5e9; padding: 15px; border-radius: 8px; text-align: center;">
-                    <div style="font-size: 28px; font-weight: bold; color: #2e7d32;">${data.summary.present_count || 0}</div>
-                    <div style="color: #666; margin-top: 5px;">Present</div>
+                html += `<div class="bg-light-green padding-15 border-radius-8 text-center">
+                    <div class="font-size-28 font-weight-bold color-dark-green">${data.summary.present_count || 0}</div>
+                    <div class="color-gray margin-top-5">Present</div>
                 </div>`;
-                html += `<div style="background: #ffebee; padding: 15px; border-radius: 8px; text-align: center;">
-                    <div style="font-size: 28px; font-weight: bold; color: #c62828;">${data.summary.absent_count || 0}</div>
-                    <div style="color: #666; margin-top: 5px;">Absent</div>
+                html += `<div class="bg-light-red padding-15 border-radius-8 text-center">
+                    <div class="font-size-28 font-weight-bold color-dark-red">${data.summary.absent_count || 0}</div>
+                    <div class="color-gray margin-top-5">Absent</div>
                 </div>`;
                 if (data.summary.attendance_rate !== undefined) {
-                    html += `<div style="background: #e3f2fd; padding: 15px; border-radius: 8px; text-align: center;">
-                        <div style="font-size: 28px; font-weight: bold; color: #1565c0;">${data.summary.attendance_rate}%</div>
-                        <div style="color: #666; margin-top: 5px;">Attendance Rate</div>
+                    html += `<div class="bg-light-blue padding-15 border-radius-8 text-center">
+                        <div class="font-size-28 font-weight-bold color-dark-blue">${data.summary.attendance_rate}%</div>
+                        <div class="color-gray margin-top-5">Attendance Rate</div>
                     </div>`;
                 }
                 html += `</div>`;
@@ -3771,38 +3880,38 @@
             
             // Records Table
             if (data.records && data.records.length > 0) {
-                html += `<h4 style="margin-top: 20px;">Attendance Records</h4>`;
-                html += `<div style="overflow-x: auto;">`;
-                html += `<table style="width: 100%; border-collapse: collapse; margin-top: 10px;">`;
-                html += `<thead><tr style="background: #f5f5f5;">
-                    <th style="padding: 10px; border: 1px solid #ddd; text-align: left;">Student ID</th>
-                    <th style="padding: 10px; border: 1px solid #ddd; text-align: left;">Name</th>
-                    <th style="padding: 10px; border: 1px solid #ddd; text-align: left;">Department</th>
-                    <th style="padding: 10px; border: 1px solid #ddd; text-align: left;">Route</th>
-                    <th style="padding: 10px; border: 1px solid #ddd; text-align: left;">Date</th>
-                    <th style="padding: 10px; border: 1px solid #ddd; text-align: left;">Time</th>
-                    <th style="padding: 10px; border: 1px solid #ddd; text-align: center;">Status</th>
-                    <th style="padding: 10px; border: 1px solid #ddd; text-align: center;">Source</th>
+                html += `<h4 class="margin-top-20">Attendance Records</h4>`;
+                html += `<div class="overflow-x-auto">`;
+                html += `<table class="table-full-width">`;
+                html += `<thead><tr class="bg-gray-light">
+                    <th class="th-td-style">Student ID</th>
+                    <th class="th-td-style">Name</th>
+                    <th class="th-td-style">Department</th>
+                    <th class="th-td-style">Route</th>
+                    <th class="th-td-style">Date</th>
+                    <th class="th-td-style">Time</th>
+                    <th class="th-td-style text-center">Status</th>
+                    <th class="th-td-style text-center">Source</th>
                 </tr></thead><tbody>`;
                 
                 data.records.forEach(record => {
                     const statusColor = record.status === 'present' ? '#2e7d32' : '#c62828';
                     const statusIcon = record.status === 'present' ? '✓' : '✗';
                     html += `<tr>
-                        <td style="padding: 8px; border: 1px solid #ddd;">${record.student_id}</td>
-                        <td style="padding: 8px; border: 1px solid #ddd;">${record.name}</td>
-                        <td style="padding: 8px; border: 1px solid #ddd;">${record.department}</td>
-                        <td style="padding: 8px; border: 1px solid #ddd;">${record.bus_route}</td>
-                        <td style="padding: 8px; border: 1px solid #ddd;">${record.attendance_date}</td>
-                        <td style="padding: 8px; border: 1px solid #ddd;">${record.attendance_time}</td>
-                        <td style="padding: 8px; border: 1px solid #ddd; text-align: center; color: ${statusColor}; font-weight: bold;">${statusIcon} ${record.status.toUpperCase()}</td>
-                        <td style="padding: 8px; border: 1px solid #ddd; text-align: center; font-size: 11px;">${record.marked_by}</td>
+                        <td class="td-cell-style">${record.student_id}</td>
+                        <td class="td-cell-style">${record.name}</td>
+                        <td class="td-cell-style">${record.department}</td>
+                        <td class="td-cell-style">${record.bus_route}</td>
+                        <td class="td-cell-style">${record.attendance_date}</td>
+                        <td class="td-cell-style">${record.attendance_time}</td>
+                        <td class="td-cell-style text-center font-weight-bold" style="color: ${statusColor};">${statusIcon} ${record.status.toUpperCase()}</td>
+                        <td class="td-cell-style text-center font-size-11">${record.marked_by}</td>
                     </tr>`;
                 });
                 
                 html += `</tbody></table></div>`;
             } else {
-                html += `<p style="text-align: center; color: #999; padding: 40px;">No records found for this period</p>`;
+                html += `<p class="text-center color-light-gray padding-40-20">No records found for this period</p>`;
             }
             
             html += `</div>`;
@@ -3899,25 +4008,25 @@
                 if (response.success && response.summary) {
                     const summary = response.summary;
                     attendanceSummary.innerHTML = `
-                        <div style="background: #e8f5e9; padding: 12px; border-radius: 8px; text-align: center;">
-                            <div style="font-size: 24px; font-weight: bold; color: #2e7d32;">${summary.total_students || 0}</div>
-                            <div style="color: #666; font-size: 12px;">Total Students</div>
+                        <div class="bg-light-green padding-12 border-radius-8 text-center">
+                            <div class="font-size-24 font-weight-bold color-dark-green">${summary.total_students || 0}</div>
+                            <div class="color-gray font-size-12">Total Students</div>
                         </div>
-                        <div style="background: #e8f5e9; padding: 12px; border-radius: 8px; text-align: center;">
-                            <div style="font-size: 24px; font-weight: bold; color: #2e7d32;">${summary.present_count || 0}</div>
-                            <div style="color: #666; font-size: 12px;">Present</div>
+                        <div class="bg-light-green padding-12 border-radius-8 text-center">
+                            <div class="font-size-24 font-weight-bold color-dark-green">${summary.present_count || 0}</div>
+                            <div class="color-gray font-size-12">Present</div>
                         </div>
-                        <div style="background: #ffebee; padding: 12px; border-radius: 8px; text-align: center;">
-                            <div style="font-size: 24px; font-weight: bold; color: #c62828;">${summary.absent_count || 0}</div>
-                            <div style="color: #666; font-size: 12px;">Absent</div>
+                        <div class="bg-light-red padding-12 border-radius-8 text-center">
+                            <div class="font-size-24 font-weight-bold color-dark-red">${summary.absent_count || 0}</div>
+                            <div class="color-gray font-size-12">Absent</div>
                         </div>
-                        <div style="background: #fff3e0; padding: 12px; border-radius: 8px; text-align: center;">
-                            <div style="font-size: 24px; font-weight: bold; color: #e65100;">${summary.unmarked_count || 0}</div>
-                            <div style="color: #666; font-size: 12px;">Unmarked</div>
+                        <div class="bg-light-orange padding-12 border-radius-8 text-center">
+                            <div class="font-size-24 font-weight-bold color-dark-orange">${summary.unmarked_count || 0}</div>
+                            <div class="color-gray font-size-12">Unmarked</div>
                         </div>
-                        <div style="background: #e3f2fd; padding: 12px; border-radius: 8px; text-align: center;">
-                            <div style="font-size: 24px; font-weight: bold; color: #1565c0;">${summary.attendance_rate || 0}%</div>
-                            <div style="color: #666; font-size: 12px;">Attendance Rate</div>
+                        <div class="bg-light-blue padding-12 border-radius-8 text-center">
+                            <div class="font-size-24 font-weight-bold color-dark-blue">${summary.attendance_rate || 0}%</div>
+                            <div class="color-gray font-size-12">Attendance Rate</div>
                         </div>
                     `;
                 }
