@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Export Button Fix Test</title>
+    <style>
+        body { 
+            font-family: Arial; 
+            padding: 30px; 
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        h1 { color: #333; margin-bottom: 10px; }
+        .subtitle { color: #666; margin-bottom: 30px; }
+        button { 
+            padding: 15px 30px; 
+            margin: 10px; 
+            font-size: 16px; 
+            cursor: pointer; 
+            border: none; 
+            border-radius: 8px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        button:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(0,0,0,0.2); }
+        #test-csv { background: #28a745; color: white; }
+        #test-pdf { background: #dc3545; color: white; }
+        #test-reset { background: #6c757d; color: white; }
+        #check-status { background: #007bff; color: white; }
+        #output { 
+            margin-top: 30px; 
+            padding: 20px; 
+            background: #f8f9fa; 
+            border-radius: 8px;
+            border-left: 4px solid #007bff;
+            min-height: 200px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+        }
+        .success { color: #28a745; font-weight: bold; }
+        .error { color: #dc3545; font-weight: bold; }
+        .warning { color: #ffc107; font-weight: bold; }
+        .info { color: #17a2b8; font-weight: bold; }
+        .step { border-bottom: 1px solid #dee2e6; padding: 10px 0; }
+        .instruction { 
+            background: #fff3cd; 
+            border-left: 4px solid #ffc107; 
+            padding: 15px; 
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔧 Export Button Diagnostic & Fix Tool</h1>
+        <p class="subtitle">This tool will diagnose and test all export functionality</p>
+        
+        <div class="instruction">
+            <strong>📋 Instructions:</strong><br>
+            1. First login as <strong>admin</strong> on the main page (admin/admin123)<br>
+            2. Then come back to this page and click buttons below to test
+        </div>
+        
+        <div>
+            <button id="check-status" onclick="checkStatus()">1️⃣ Check Status</button>
+            <button id="test-csv" onclick="testCSV()">2️⃣ Test CSV Export</button>
+            <button id="test-pdf" onclick="testPDF()">3️⃣ Test PDF Export</button>
+            <button id="test-reset" onclick="testReset()">4️⃣ Test Reset</button>
+        </div>
+        
+        <div id="output">
+            <div class="info">👆 Click "Check Status" first to verify everything is ready</div>
+        </div>
+    </div>
+    
+    <script>
+        const API_BASE = 'http://localhost:5000/api';
+        
+        function log(message, type = 'info') {
+            const output = document.getElementById('output');
+            const className = type; // success, error, warning, info
+            const timestamp = new Date().toLocaleTimeString();
+            output.innerHTML += `<div class="step ${className}">[${timestamp}] ${message}</div>`;
+            output.scrollTop = output.scrollHeight;
+        }
+        
+        function clearLog() {
+            document.getElementById('output').innerHTML = '';
+        }
+        
+        async function checkStatus() {
+            clearLog();
+            log('🔍 Checking system status...', 'info');
+            
+            // Check 1: Backend Health
+            try {
+                const healthResponse = await fetch(`${API_BASE}/health`);
+                const healthData = await healthResponse.json();
+                
+                if (healthResponse.ok && healthData.status === 'healthy') {
+                    log('✓ Backend Server: RUNNING', 'success');
+                    log(`  Database: ${healthData.database}`, 'success');
+                } else {
+                    log('❌ Backend Server: UNHEALTHY', 'error');
+                    return;
+                }
+            } catch (error) {
+                log('❌ Backend Server: NOT RUNNING or UNREACHABLE', 'error');
+                log(`  Error: ${error.message}`, 'error');
+                log('⚠️  Start backend: cd backend && python app.py', 'warning');
+                return;
+            }
+            
+            // Check 2: Authentication Token
+            const token = localStorage.getItem('authToken');
+            const role = localStorage.getItem('userRole');
+            
+            if (!token) {
+                log('❌ Authentication Token: NOT FOUND', 'error');
+                log('⚠️  Please login as admin on main page first!', 'warning');
+                return;
+            } else {
+                log('✓ Authentication Token: FOUND', 'success');
+                log(`  Token: ${token.substring(0, 30)}...`, 'info');
+            }
+            
+            if (role !== 'admin') {
+                log(`❌ User Role: ${role || 'unknown'} (need admin)`, 'error');
+                log('⚠️  Please login as ADMIN (not student)!', 'warning');
+                return;
+            } else {
+                log('✓ User Role: admin', 'success');
+            }
+            
+            // Check 3: Verify Token Works
+            try {
+                const verifyResponse = await fetch(`${API_BASE}/auth/verify`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                
+                if (verifyResponse.ok) {
+                    const verifyData = await verifyResponse.json();
+                    log('✓ Token Verification: VALID', 'success');
+                    log(`  Logged in as: ${verifyData.user.username}`, 'info');
+                } else {
+                    log('❌ Token Verification: INVALID or EXPIRED', 'error');
+                    log('⚠️  Please logout and login again', 'warning');
+                    return;
+                }
+            } catch (error) {
+                log(`❌ Token Verification Failed: ${error.message}`, 'error');
+                return;
+            }
+            
+            // Check 4: Attendance Data
+            try {
+                const todayResponse = await fetch(`${API_BASE}/attendance/today`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                
+                if (todayResponse.ok) {
+                    const todayData = await todayResponse.json();
+                    const count = todayData.attendance ? todayData.attendance.length : 0;
+                    
+                    if (count > 0) {
+                        log(`✓ Attendance Records: ${count} found`, 'success');
+                    } else {
+                        log('⚠️  Attendance Records: 0 (no data to export)', 'warning');
+                        log('  Tip: Mark some attendance first to test export', 'info');
+                    }
+                } else {
+                    log('❌ Failed to check attendance data', 'error');
+                }
+            } catch (error) {
+                log(`❌ Attendance check error: ${error.message}`, 'error');
+            }
+            
+            log('', 'info');
+            log('✅ ALL SYSTEMS READY! You can now test export buttons.', 'success');
+        }
+        
+        async function testCSV() {
+            clearLog();
+            log('📄 Testing CSV Export...', 'info');
+            
+            const token = localStorage.getItem('authToken');
+            if (!token) {
+                log('❌ No token - run "Check Status" first!', 'error');
+                return;
+            }
+            
+            try {
+                const startDate = '2026-02-01';
+                const endDate = '2026-03-02';
+                const url = `${API_BASE}/attendance/export/csv?start_date=${startDate}&end_date=${endDate}`;
+                
+                log(`Calling: ${url}`, 'info');
+                
+                const response = await fetch(url, {
+                    method: 'GET',
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    }
+                });
+                
+                log(`Response Status: ${response.status}`, response.ok ? 'success' : 'error');
+                log(`Content-Type: ${response.headers.get('Content-Type')}`, 'info');
+                
+                if (response.ok) {
+                    const blob = await response.blob();
+                    log(`File Size: ${blob.size} bytes`, 'success');
+                    
+                    // Download file
+                    const downloadUrl = window.URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = downloadUrl;
+                    a.download = `attendance_export_${Date.now()}.csv`;
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+                    window.URL.revokeObjectURL(downloadUrl);
+                    
+                    log('✅ CSV FILE DOWNLOADED SUCCESSFULLY!', 'success');
+                    log('Check your Downloads folder', 'info');
+                } else {
+                    const errorText = await response.text();
+                    log(`❌ Export Failed: ${errorText}`, 'error');
+                }
+            } catch (error) {
+                log(`❌ Error: ${error.message}`, 'error');
+            }
+        }
+        
+        async function testPDF() {
+            clearLog();
+            log('📑 Testing PDF Export...', 'info');
+            
+            const token = localStorage.getItem('authToken');
+            if (!token) {
+                log('❌ No token - run "Check Status" first!', 'error');
+                return;
+            }
+            
+            try {
+                const startDate = '2026-02-01';
+                const endDate = '2026-03-02';
+                const url = `${API_BASE}/attendance/export/pdf?start_date=${startDate}&end_date=${endDate}`;
+                
+                log(`Calling: ${url}`, 'info');
+                
+                const response = await fetch(url, {
+                    method: 'GET',
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    }
+                });
+                
+                log(`Response Status: ${response.status}`, response.ok ? 'success' : 'error');
+                log(`Content-Type: ${response.headers.get('Content-Type')}`, 'info');
+                
+                if (response.ok) {
+                    const blob = await response.blob();
+                    log(`File Size: ${blob.size} bytes`, 'success');
+                    
+                    // Download file
+                    const downloadUrl = window.URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = downloadUrl;
+                    a.download = `attendance_export_${Date.now()}.pdf`;
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+                    window.URL.revokeObjectURL(downloadUrl);
+                    
+                    log('✅ PDF FILE DOWNLOADED SUCCESSFULLY!', 'success');
+                    log('Check your Downloads folder', 'info');
+                } else {
+                    const errorText = await response.text();
+                    log(`❌ Export Failed: ${errorText}`, 'error');
+                }
+            } catch (error) {
+                log(`❌ Error: ${error.message}`, 'error');
+            }
+        }
+        
+        async function testReset() {
+            clearLog();
+            log('🔄 Testing Reset Attendance...', 'info');
+            
+            const token = localStorage.getItem('authToken');
+            if (!token) {
+                log('❌ No token - run "Check Status" first!', 'error');
+                return;
+            }
+            
+            if (!confirm('⚠️  This will RESET today\'s attendance!\n\nAre you sure you want to continue?')) {
+                log('Reset cancelled by user', 'warning');
+                return;
+            }
+            
+            try {
+                const today = new Date().toISOString().split('T')[0];
+                const url = `${API_BASE}/attendance/reset/${today}`;
+                
+                log(`Calling: ${url}`, 'info');
+                
+                const response = await fetch(url, {
+                    method: 'DELETE',
+                    headers: {
+                        'Authorization': `Bearer ${token}`,
+                        'Content-Type': 'application/json'
+                    }
+                });
+                
+                log(`Response Status: ${response.status}`, response.ok ? 'success' : 'error');
+                
+                const data = await response.json();
+                
+                if (response.ok && data.success) {
+                    log(`✅ ${data.message}`, 'success');
+                    log(`Records affected: ${data.affected_count || 0}`, 'info');
+                } else {
+                    log(`❌ ${data.error || 'Reset failed'}`, 'error');
+                }
+            } catch (error) {
+                log(`❌ Error: ${error.message}`, 'error');
+            }
+        }
+        
+        // Auto-run status check on load
+        window.onload = function() {
+            setTimeout(checkStatus, 500);
+        };
+    </script>
+</body>
+</html>

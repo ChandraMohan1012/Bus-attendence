@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Export Buttons</title>
+    <style>
+        body { font-family: Arial; padding: 20px; background: #f5f5f5; }
+        button { padding: 12px 20px; margin: 10px; font-size: 16px; cursor: pointer; border: none; border-radius: 5px; }
+        #test-csv { background: #28a745; color: white; }
+        #test-pdf { background: #dc3545; color: white; }
+        #test-reset { background: #6c757d; color: white; }
+        #output { margin-top: 20px; padding: 20px; background: white; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .success { color: green; font-weight: bold; }
+        .error { color: red; font-weight: bold; }
+        .warning { color: orange; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h1>🧪 Export Button Diagnostic Tool</h1>
+    <p><strong>Instructions:</strong> Login as admin on the main page first, then come back here and test buttons.</p>
+    
+    <div>
+        <button id="test-csv" onclick="testCSV()">📄 Test CSV Export</button>
+        <button id="test-pdf" onclick="testPDF()">📑 Test PDF Export</button>
+        <button id="test-reset" onclick="testReset()">🔄 Test Reset</button>
+    </div>
+    
+    <div id="output" style="margin-top: 20px; padding: 20px; background: #f0f0f0;">
+        <h3>Output:</h3>
+        <div id="result"></div>
+    </div>
+    
+    <script>
+        const API_BASE = 'http://localhost:5000/api';
+        
+        async function testCSV() {
+            const result = document.getElementById('result');
+            result.innerHTML = 'Testing CSV Export...<br>';
+            
+            const token = localStorage.getItem('authToken');
+            if (!token) {
+                result.innerHTML += '<span style="color: red;">❌ No token found! Please login first.</span>';
+                return;
+            }
+            
+            try {
+                const startDate = '2026-02-01';
+                const endDate = '2026-03-02';
+                const url = `${API_BASE}/attendance/export/csv?start_date=${startDate}&end_date=${endDate}`;
+                
+                result.innerHTML += `Calling: ${url}<br>`;
+                
+                const response = await fetch(url, {
+                    method: 'GET',
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    }
+                });
+                
+                result.innerHTML += `Status: ${response.status}<br>`;
+                
+                if (response.ok) {
+                    const blob = await response.blob();
+                    const downloadUrl = window.URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = downloadUrl;
+                    a.download = 'attendance_test.csv';
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+                    window.URL.revokeObjectURL(downloadUrl);
+                    
+                    result.innerHTML += '<span style="color: green;">✓ CSV Downloaded!</span>';
+                } else {
+                    const error = await response.text();
+                    result.innerHTML += `<span style="color: red;">❌ Error: ${error}</span>`;
+                }
+            } catch (error) {
+                result.innerHTML += `<span style="color: red;">❌ ${error.message}</span>`;
+            }
+        }
+        
+        async function testPDF() {
+            const result = document.getElementById('result');
+            result.innerHTML = 'Testing PDF Export...<br>';
+            
+            const token = localStorage.getItem('authToken');
+            if (!token) {
+                result.innerHTML += '<span style="color: red;">❌ No token found! Please login first.</span>';
+                return;
+            }
+            
+            try {
+                const startDate = '2026-02-01';
+                const endDate = '2026-03-02';
+                const url = `${API_BASE}/attendance/export/pdf?start_date=${startDate}&end_date=${endDate}`;
+                
+                result.innerHTML += `Calling: ${url}<br>`;
+                
+                const response = await fetch(url, {
+                    method: 'GET',
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    }
+                });
+                
+                result.innerHTML += `Status: ${response.status}<br>`;
+                
+                if (response.ok) {
+                    const blob = await response.blob();
+                    const downloadUrl = window.URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = downloadUrl;
+                    a.download = 'attendance_test.pdf';
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+                    window.URL.revokeObjectURL(downloadUrl);
+                    
+                    result.innerHTML += '<span style="color: green;">✓ PDF Downloaded!</span>';
+                } else {
+                    const error = await response.text();
+                    result.innerHTML += `<span style="color: red;">❌ Error: ${error}</span>`;
+                }
+            } catch (error) {
+                result.innerHTML += `<span style="color: red;">❌ ${error.message}</span>`;
+            }
+        }
+        
+        async function testReset() {
+            const result = document.getElementById('result');
+            result.innerHTML = 'Testing Reset Attendance...<br>';
+            
+            const token = localStorage.getItem('authToken');
+            if (!token) {
+                result.innerHTML += '<span style="color: red;">❌ No token found! Please login first.</span>';
+                return;
+            }
+            
+            if (!confirm('Are you sure you want to reset today\'s attendance?')) {
+                result.innerHTML += 'Reset cancelled by user.';
+                return;
+            }
+            
+            try {
+                const today = new Date().toISOString().split('T')[0];
+                const url = `${API_BASE}/attendance/reset/${today}`;
+                
+                result.innerHTML += `Calling: ${url}<br>`;
+                
+                const response = await fetch(url, {
+                    method: 'DELETE',
+                    headers: {
+                        'Authorization': `Bearer ${token}`,
+                        'Content-Type': 'application/json'
+                    }
+                });
+                
+                result.innerHTML += `Status: ${response.status}<br>`;
+                
+                const data = await response.json();
+                
+                if (response.ok && data.success) {
+                    result.innerHTML += `<span style="color: green;">✓ ${data.message}</span>`;
+                } else {
+                    result.innerHTML += `<span style="color: red;">❌ ${data.error}</span>`;
+                }
+            } catch (error) {
+                result.innerHTML += `<span style="color: red;">❌ ${error.message}</span>`;
+            }
+        }
+        
+        // Check if token exists on page load
+        window.onload = function() {
+            const token = localStorage.getItem('authToken');
+            const role = localStorage.getItem('userRole');
+            document.getElementById('result').innerHTML = 
+                `Token: ${token ? '✓ Found' : '❌ Not Found'}<br>` +
+                `Role: ${role || 'N/A'}<br>` +
+                `<br><strong>Instructions:</strong><br>` +
+                `1. Login as admin on main page first<br>` +
+                `2. Then come back here and click test buttons`;
+        };
+    </script>
+</body>
+</html>
